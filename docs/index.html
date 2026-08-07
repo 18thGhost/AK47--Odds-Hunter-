@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AK47 Odds Hunter AI — AI-powered sports analytics platform with dual-model consensus analysis, automated code generation, and self-improving predictions.">
+<meta property="og:title" content="AK47 Odds Hunter AI — Project Showcase">
+<meta property="og:description" content="AI-powered sports analytics platform with dual-model consensus, automated booking codes, and self-improving predictions.">
+<meta property="og:type" content="website">
+<title>AK47 Odds Hunter AI — Project Showcase</title>
+<style>
+  :root {
+    --ground: #060a12;
+    --surface: #0d1520;
+    --raised: #131d2b;
+    --lime: #84cc16;
+    --lime-soft: rgba(132,204,22,0.12);
+    --lime-glow: rgba(132,204,22,0.25);
+    --blue: #22a9e8;
+    --blue-soft: rgba(34,169,232,0.10);
+    --text: #dfe6ee;
+    --text-mid: #8fa3b8;
+    --muted: #4a5d73;
+    --border: rgba(132,204,22,0.10);
+    --mono: "SF Mono","Cascadia Code","Fira Code",Consolas,monospace;
+    --sans: system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--ground);color:var(--text);font-family:var(--sans);line-height:1.65;min-height:100vh;overflow-x:hidden;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 1.5rem;}
+  .hero{padding:5rem 0 3.5rem;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:50%;left:50%;width:520px;height:520px;transform:translate(-50%,-50%);border:1px solid var(--lime-soft);border-radius:50%;pointer-events:none;}
+  .hero::after{content:'';position:absolute;top:50%;left:50%;width:280px;height:280px;transform:translate(-50%,-50%);border:1px solid rgba(132,204,22,0.06);border-radius:50%;pointer-events:none;}
+  .crosshair{position:absolute;top:0;left:50%;width:1px;height:100%;background:rgba(132,204,22,0.04);pointer-events:none;}
+  .crosshair-h{position:absolute;top:50%;left:0;width:100%;height:1px;background:rgba(132,204,22,0.04);pointer-events:none;}
+  .logo-mark{width:72px;height:72px;border:2px solid var(--lime);border-radius:50%;position:relative;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;}
+  .logo-mark::before{content:'';position:absolute;width:2px;height:100%;background:var(--lime);opacity:0.4;}
+  .logo-mark::after{content:'';position:absolute;width:100%;height:2px;background:var(--lime);opacity:0.4;}
+  .bolt{color:var(--lime);font-size:1.8rem;font-weight:700;position:relative;z-index:1;font-family:var(--sans);}
+  .hero-title{font-family:var(--mono);font-size:clamp(1.6rem,4.5vw,2.8rem);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin-bottom:0.5rem;}
+  .hero-title .odds{color:var(--text);}
+  .hero-title .hunter{color:var(--lime);}
+  .hero-title .ai{color:var(--blue);}
+  .tagline{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.8rem;}
+  .hero-desc{max-width:600px;color:var(--text-mid);font-size:1.05rem;line-height:1.7;}
+  .hero-desc strong{color:var(--text);font-weight:600;}
+  .metrics{padding:2rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.5rem;}
+  .metric{text-align:left;}
+  .metric-val{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--lime);line-height:1.2;font-variant-numeric:tabular-nums;}
+  .metric-val.blue{color:var(--blue);}
+  .metric-label{font-size:0.78rem;color:var(--muted);letter-spacing:0.04em;margin-top:0.2rem;}
+  .section{padding:3.5rem 0;}
+  .section-eyebrow{font-family:var(--mono);font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;}
+  .section-title{font-family:var(--mono);font-size:1.35rem;font-weight:600;color:var(--text);margin-bottom:1.5rem;text-wrap:balance;}
+  .pipeline{display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;margin-bottom:1.5rem;}
+  .pipe-node{background:var(--surface);border:1px solid var(--border);padding:0.55rem 0.9rem;font-family:var(--mono);font-size:0.75rem;color:var(--text-mid);position:relative;}
+  .pipe-node.active{border-color:var(--lime);color:var(--lime);background:var(--lime-soft);}
+  .pipe-node.ai{border-color:var(--blue);color:var(--blue);background:var(--blue-soft);}
+  .pipe-arrow{color:var(--muted);font-family:var(--mono);font-size:0.8rem;}
+  .pipeline-note{color:var(--muted);font-size:0.85rem;max-width:640px;}
+  .terminal{background:#0a0e16;border:1px solid rgba(255,255,255,0.06);border-radius:6px;overflow:hidden;margin:1.5rem 0;}
+  .terminal-bar{background:rgba(255,255,255,0.03);padding:0.5rem 0.8rem;display:flex;gap:0.4rem;align-items:center;border-bottom:1px solid rgba(255,255,255,0.04);}
+  .terminal-dot{width:8px;height:8px;border-radius:50%;background:#333;}
+  .terminal-dot.r{background:#ff5f57;} .terminal-dot.y{background:#febc2e;} .terminal-dot.g{background:#28c840;}
+  .terminal-title{font-family:var(--mono);font-size:0.65rem;color:var(--muted);margin-left:0.5rem;}
+  .terminal-body{padding:1rem 1.2rem;font-family:var(--mono);font-size:0.78rem;line-height:1.8;overflow-x:auto;}
+  .t-prompt{color:var(--lime);} .t-cmd{color:var(--text);} .t-out{color:var(--text-mid);} .t-ok{color:var(--lime);} .t-dim{color:var(--muted);} .t-blue{color:var(--blue);}
+  .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+  .ai-card{background:var(--surface);border:1px solid var(--border);padding:1.3rem 1.4rem;position:relative;}
+  .ai-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--lime);}
+  .ai-card.blue-accent::before{background:var(--blue);}
+  .ai-card-title{font-family:var(--mono);font-size:0.85rem;font-weight:600;margin-bottom:0.4rem;color:var(--text);}
+  .ai-card-desc{font-size:0.85rem;color:var(--text-mid);line-height:1.6;}
+  .challenge{padding:1.2rem 0;border-bottom:1px solid rgba(255,255,255,0.03);}
+  .challenge:last-child{border-bottom:none;}
+  .challenge-title{font-family:var(--mono);font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:0.3rem;}
+  .challenge-desc{font-size:0.85rem;color:var(--text-mid);max-width:640px;}
+  .stack-pills{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .pill{font-family:var(--mono);font-size:0.72rem;padding:0.35rem 0.75rem;border:1px solid var(--border);color:var(--text-mid);letter-spacing:0.02em;}
+  .pill.primary{border-color:rgba(132,204,22,0.25);color:var(--lime);background:var(--lime-soft);}
+  .pill.accent{border-color:rgba(34,169,232,0.2);color:var(--blue);background:var(--blue-soft);}
+  .footer{padding:3rem 0 2rem;border-top:1px solid var(--border);text-align:center;}
+  .footer-text{font-family:var(--mono);font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;}
+  .footer-note{font-size:0.75rem;color:var(--muted);margin-top:0.8rem;}
+  @media(max-width:640px){
+    .hero{padding:3rem 0 2rem;}
+    .pipeline{flex-direction:column;align-items:flex-start;}
+    .pipe-arrow{transform:rotate(90deg);}
+    .metrics-grid{grid-template-columns:repeat(3,1fr);gap:1rem;}
+    .ai-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <div class="crosshair"></div>
+    <div class="crosshair-h"></div>
+    <div class="wrap">
+      <div class="logo-mark"><span class="bolt">&#9889;</span></div>
+      <h1 class="hero-title">
+        <span class="odds">ODDS </span><span class="hunter">HUNTER </span><span class="ai">AI</span>
+      </h1>
+      <p class="tagline">Hunt Smart &middot; Bet Sharp &middot; Win Consistently</p>
+      <p class="hero-desc">
+        A full-stack <strong>AI-powered sports analytics platform</strong> that processes live betting odds,
+        runs dual-model consensus analysis, generates real booking codes, and improves its own predictions
+        through automated result grading &mdash; built almost entirely through <strong>AI pair-programming</strong>
+        and serving live subscribers via Telegram.
+      </p>
+    </div>
+  </section>
+  <section class="metrics">
+    <div class="wrap">
+      <div class="metrics-grid">
+        <div class="metric"><div class="metric-val">15K+</div><div class="metric-label">Lines of Code</div></div>
+        <div class="metric"><div class="metric-val">16</div><div class="metric-label">PowerShell Modules</div></div>
+        <div class="metric"><div class="metric-val">8+</div><div class="metric-label">Betting Markets</div></div>
+        <div class="metric"><div class="metric-val blue">2</div><div class="metric-label">AI Models (Consensus)</div></div>
+        <div class="metric"><div class="metric-val">24/7</div><div class="metric-label">Automated Operation</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-eyebrow">System Architecture</div>
+      <h2 class="section-title">End-to-End Intelligence Pipeline</h2>
+      <div class="pipeline">
+        <span class="pipe-node">SportyBet API</span>
+        <span class="pipe-arrow">&rarr;</span>
+        <span class="pipe-node">Live Odds Data</span>
+        <span class="pipe-arrow">&rarr;</span>
+        <span class="pipe-node ai">Claude Analysis</span>
+        <span class="pipe-arrow">&rarr;</span>
+        <span class="pipe-node ai">DeepSeek Cross-Check</span>
+        <span class="pipe-arrow">&rarr;</span>
+        <span class="pipe-node active">Consensus Gate &ge;75%</span>
+        <span class="pipe-arrow">&rarr;</span>
+        <span class="pipe-node">Code Generation</span>
+        <span class="pipe-arrow">&rarr;</span>
+        <span class="pipe-node">Telegram Delivery</span>
+        <span class="pipe-arrow">&rarr;</span>
+        <span class="pipe-node active">Results Grading</span>
+        <span class="pipe-arrow">&curren;</span>
+        <span class="pipe-node active">Weekly Learning</span>
+      </div>
+      <p class="pipeline-note">
+        Every prediction flows through this pipeline. Each stage validates, enriches, or gates the data.
+        The loop closes weekly &mdash; graded results feed back into strategy tuning, scaling winning lanes
+        and trimming underperformers.
+      </p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-eyebrow">In Action</div>
+      <h2 class="section-title">Real Bot Interactions</h2>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="terminal-dot r"></span><span class="terminal-dot y"></span><span class="terminal-dot g"></span>
+          <span class="terminal-title">AK47 Odds Hunter &mdash; Telegram</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">&gt; </span><span class="t-cmd">/loadpicks</span></div>
+          <div><span class="t-dim">&nbsp; 🇳🇱 TOP Oss vs NAC Breda</span></div>
+          <div><span class="t-dim">&nbsp; ✔ Over 1.5 Goals</span></div>
+          <div><span class="t-dim">&nbsp; 🇩🇰 Sonderjyske vs Viborg</span></div>
+          <div><span class="t-dim">&nbsp; ✔ Over 1.5 Goals ... (62 picks)</span></div>
+          <div>&nbsp;</div>
+          <div><span class="t-blue">🔍 Parsed 62 picks &mdash; matching to SportyBet...</span></div>
+          <div><span class="t-ok">✔ 42 matched &middot; Code: RP5P4X &middot; ~1.2Mx</span></div>
+          <div><span class="t-dim">❌ 20 skipped (not listed on SportyBet)</span></div>
+          <div>&nbsp;</div>
+          <div><span class="t-prompt">&gt; </span><span class="t-cmd">/weekly</span></div>
+          <div><span class="t-out">📊 WEEKLY LANE SCORECARD</span></div>
+          <div><span class="t-ok">&nbsp; Over 1.5 &middot; 73% cash &middot; +18% ROI &middot; SCALE</span></div>
+          <div><span class="t-out">&nbsp; Banks Mix &middot; 45% cash &middot; -6% ROI &middot; KEEP</span></div>
+          <div><span class="t-dim">&nbsp; X-or-Over &middot; 22% cash &middot; -31% ROI &middot; REVIEW</span></div>
+          <div>&nbsp;</div>
+          <div><span class="t-prompt">&gt; </span><span class="t-cmd">/landall</span></div>
+          <div><span class="t-ok">🔒 LAND-ALL BANKER &middot; 3 legs &middot; ~2.4x</span></div>
+          <div><span class="t-out">&nbsp; PSV Home @1.21 &middot; Porto Home @1.20 &middot; Altach O1.5 @1.22</span></div>
+          <div><span class="t-dim">&nbsp; Elite combos only (WR &ge;80%, n &ge;15). Built to land.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-eyebrow">AI Integration</div>
+      <h2 class="section-title">Dual-Model Consensus Architecture</h2>
+      <div class="ai-grid">
+        <div class="ai-card">
+          <div class="ai-card-title">Claude Sonnet &mdash; Primary Analyst</div>
+          <div class="ai-card-desc">
+            Evaluates fixtures using scoring profiles, head-to-head statistics, form data, and
+            market-specific models. Generates structured pick recommendations with confidence scores.
+          </div>
+        </div>
+        <div class="ai-card blue-accent">
+          <div class="ai-card-title">DeepSeek &mdash; Independent Cross-Check</div>
+          <div class="ai-card-desc">
+            Runs a parallel analysis with no knowledge of Claude's output. Only picks where both
+            models agree at &ge;75% confidence pass the consensus gate and ship to users.
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-title">Claude Code &mdash; Development Partner</div>
+          <div class="ai-card-desc">
+            Built ~95% of the 15,000+ line codebase through AI pair-programming. From reverse-engineering
+            undocumented APIs to designing the grading engine &mdash; every module was co-authored.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-eyebrow">Engineering</div>
+      <h2 class="section-title">Technical Challenges Solved</h2>
+      <div class="challenge">
+        <div class="challenge-title">Reverse-Engineered an Undocumented API</div>
+        <div class="challenge-desc">
+          SportyBet has no public API documentation. Built a complete integration layer by intercepting
+          network requests, decoding payload structures, and implementing event matching with fuzzy
+          team-name normalization (token overlap scoring, diacritics stripping, abbreviation expansion).
+        </div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-title">Self-Improving Prediction Loop</div>
+        <div class="challenge-desc">
+          Every prediction is graded against real results daily. Weekly, the system computes per-product
+          ROI across all betting lanes and automatically flags underperformers for review. Strategy
+          parameters (odds bands, leg counts, market weights) evolve based on empirical performance.
+        </div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-title">Production Reliability at Scale</div>
+        <div class="challenge-desc">
+          Scheduled automation (daily drops, result resolution, weekly reports) runs 24/7 with
+          persisted state across restarts, rate limiting, tiered subscriber access control, and
+          graceful degradation when upstream APIs are unavailable.
+        </div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-title">Multi-Market Code Generation</div>
+        <div class="challenge-desc">
+          Supports 8+ betting market types (Over/Under, BTTS, Double Chance, Team Goals, 1UP,
+          Draw-No-Bet, X-or-Over, first-10-minute Draw) with live odds validation before code
+          creation. A single invalid selection would fail the entire batch &mdash; solved with
+          per-leg market availability checking.
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-eyebrow">Built With</div>
+      <h2 class="section-title">Technology Stack</h2>
+      <div class="stack-pills">
+        <span class="pill primary">PowerShell 7</span>
+        <span class="pill primary">REST APIs</span>
+        <span class="pill accent">Claude API</span>
+        <span class="pill accent">DeepSeek API</span>
+        <span class="pill">Telegram Bot API</span>
+        <span class="pill">SportyBet API</span>
+        <span class="pill">API-Sports</span>
+        <span class="pill">JSON State Persistence</span>
+        <span class="pill">Scheduled Automation</span>
+        <span class="pill">Fuzzy String Matching</span>
+        <span class="pill">SVG Generation</span>
+        <span class="pill">Headless Edge Rendering</span>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-eyebrow">Lessons</div>
+      <h2 class="section-title">What I Learned</h2>
+      <div class="ai-grid">
+        <div class="ai-card">
+          <div class="ai-card-title">AI orchestrates, humans strategise</div>
+          <div class="ai-card-desc">
+            AI excels at building complex multi-API pipelines and processing data at scale. But it over-fits
+            to recent patterns &mdash; the system's best ROI came after I manually corrected AI's tendency
+            to lock onto a league that only appeared dominant because of the day of the week.
+          </div>
+        </div>
+        <div class="ai-card blue-accent">
+          <div class="ai-card-title">Validation gates prevent cascading failures</div>
+          <div class="ai-card-desc">
+            A single unvalidated selection can fail an entire batch API call. Building validation at every
+            boundary &mdash; team matching, market availability, odds freshness &mdash; turned a fragile
+            prototype into a reliable production system.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-text">ODDS HUNTER AI &middot; 2026</div>
+      <div class="footer-note">
+        Built through AI pair-programming with Claude Code.<br>
+        Bet responsibly &middot; 18+
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
